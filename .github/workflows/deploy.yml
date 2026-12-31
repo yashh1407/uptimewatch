@@ -1,0 +1,21 @@
+name: Deploy UptimeWatch to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Pull, Build, and Restart
+        run: |
+          set -e
+          cd ~/uptimewatch
+          git pull origin main
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm run build
+          pm2 restart uptimewatch
+          pm2 save
