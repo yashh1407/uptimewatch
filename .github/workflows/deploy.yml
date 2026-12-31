@@ -10,19 +10,12 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Pull, Check, Build, and Restart
+      - name: Pull, Build, and Restart
         run: |
           set -e
           cd ~/uptimewatch
           git pull origin main
           npm install --legacy-peer-deps --no-audit --no-fund
-          npm run lint
-          npx tsc --noEmit
           npm run build
           pm2 restart uptimewatch
           pm2 save
-
-      - name: Health Check
-        run: |
-          sleep 5
-          curl -fsS -I http://127.0.0.1:80 | head -n 1

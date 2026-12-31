@@ -47,7 +47,7 @@ export default function Home() {
   return (
     <main className="container">
       <h1>UptimeWatcher</h1>
-      <p className="subtitle">Website uptime checker git</p>
+      <p className="subtitle">Simple website uptime checker</p>
 
       <div className="check-form">
         <input
