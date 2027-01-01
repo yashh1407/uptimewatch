@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import FileUpload from "@/components/Fileupload";
 
 export default function Home() {
   const [url, setUrl] = useState("");
@@ -63,6 +63,11 @@ export default function Home() {
       </div>
 
       {result && <p className="result">{result}</p>}
+
+      <div className="mt-8">
+        <h2 className="text-xl font-semibold mb-3">Upload File to S3</h2>
+        <FileUpload />
+      </div>
     </main>
   );
 }
