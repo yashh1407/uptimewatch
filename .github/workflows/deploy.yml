@@ -14,8 +14,8 @@ jobs:
         run: |
           set -e
           cd ~/uptimewatch
-          git pull origin main
-          npm install --legacy-peer-deps --no-audit --no-fund
+          git fetch origin main
+          git reset --hard origin/main
+          npm ci
           npm run build
-          pm2 restart uptimewatch
-          pm2 save
+            pm2 restart uptimewatch --update-env
